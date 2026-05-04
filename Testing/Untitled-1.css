@@ -1,0 +1,539 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html, body {
+    max-width: 100%;
+    overflow-x: clip; 
+    position: relative;
+}
+
+
+
+body{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    --primary-color: #ffffff;
+    --accent-color: #ffbea6;
+    --text-color: #361800;
+}
+
+.nav-bar{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    position: relative;
+    background-color: var(--primary-color);
+    padding: 12px 20px;
+}
+
+.logo img{width: 40px;}
+.logo a{
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1.0rem;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+.menu{display: flex;}
+.menu li{padding-left: 30px;}
+.menu li a{
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text-color);
+    text-align: center;
+    transition: 0.15s ease-in-out;
+    position: relative;
+    text-transform: uppercase;
+}
+.menu li a::after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--text-color);
+    transition: 0.15s ease-in-out;
+}
+.menu li a:hover:after{width: 100%;}
+.open-menu , .close-menu{
+    position: absolute;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: none;
+}
+.open-menu{
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+}
+.close-menu{
+    top: 20px;
+    right: 20px;
+}
+#check{display: none;}
+@media(max-width: 610px){
+    .menu{
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 80%;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        z-index: 100;
+        background-color: var(--primary-color);
+        transition: all 0.2s ease-in-out;
+    }
+    .menu li {margin-top: 40px;}
+    .menu li a{padding: 10px;}
+    .open-menu , .close-menu{display: block;}
+    #check:checked ~ .menu{right: 0;}
+    #check:checked ~ #overlay {
+        height: 100%;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9;
+    }
+}
+
+
+
+
+
+
+
+
+.first-sec {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center; /* Horizontal Center */
+    align-items: center;     /* Vertical Center */
+    text-align: center;      /* Extra safety for inline elements */
+    
+    position: relative;
+    background-image: url('main-entour.jpg');
+    background-size: cover;
+    background-position: center;
+    animation: change 10s infinite ease-in-out;
+}
+
+@keyframes change {
+    0% { background-image: url('main-entour.jpg'); }
+    33% { background-image: url('main-entour-two.jpg'); }
+    66% { background-image: url('main-entour-three.jpg'); }
+}
+
+
+
+
+
+
+
+/* --- LOGO --- */
+.image-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    pointer-events: none;
+    overflow: hidden; 
+}
+
+.image-title-container {
+    width: 85vw;    
+    max-width: 1200px;    
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0px 10px 30px rgba(0,0,0,0.5)); 
+    background: transparent !important;
+    z-index: 10;
+    transition: width 0.3s ease-out; 
+}
+
+/* 3. MOBILE TWEAK: A bit wider for small phones */
+@media screen and (max-width: 610px) {
+    .image-title-container {
+        width: 95vw;
+    }
+}
+
+
+
+
+    .image-title-container {
+        /* This makes the logo take up almost the full width of the phone */
+        width: 150% !important; 
+        
+        /* CRITICAL: Remove any max-width limits that might be holding it back */
+        max-width: none !important; 
+        
+        /* Keeps the image crisp and proportional */
+        height: auto; 
+        
+        /* Optional: Move it slightly higher if it covers faces */
+        margin-bottom: 50px; 
+        
+        /* Stronger shadow to make the large text readable */
+        filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.6)); 
+    }
+
+
+/* Ensure it stays centered and appropriately sized on small screens */
+@media (max-width: 768px) {
+    .image-title-container {
+        width: 85%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.main-carousel{
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 120px;
+}
+.carousel-background{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+
+
+
+.main-offers {
+    position: relative;
+    width: 100%;
+    min-height: 25vh; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0;
+    box-sizing: border-box;
+    overflow: visible;
+
+    background-image: url('main-bg-image.jpeg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+.services-title {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 60px;
+    color: var(--text-color);
+    
+    font-size: 3.5rem; 
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    
+    text-align: center;
+    text-transform: uppercase; 
+}
+
+
+
+
+.splide__arrow {
+    width: 3.5em;
+    height: 3.5em;
+    opacity: 1;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.splide__arrow svg {
+    fill: var(--text-color); 
+}
+
+/* DOTS (PAGINATION) STYLE */
+.splide__pagination {
+    bottom: -40px; 
+}
+.splide__pagination__page {
+    background: #ccc;
+    width: 12px;
+    height: 12px;
+}
+.splide__pagination__page.is-active {
+    background: var(--accent-color); 
+    transform: scale(1.4);
+}
+
+
+
+.splide {
+    width: 95%; 
+    max-width: 1400px; /* Increased from 1200px to make slides bigger */
+    margin: 0 auto;
+}
+
+.services {
+    width: 100%;
+    /* THE FIX: 'min-content' makes the box hug the image in portrait */
+    height: min-content; 
+    /* Ensures it doesn't get taller than the screen in either mode */
+    max-height: 85vh; 
+    
+    background: var(--accent-color);
+    border-radius: .5em;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.services img {
+    width: 100%;
+    /* 'auto' keeps the card's original shape so the price is never squashed */
+    height: auto; 
+    /* 'contain' acts as a safety net for all gadget sizes */
+    object-fit: contain; 
+    display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- PRODUCTS SECTION --- */
+
+.main-services {
+    position: relative;
+    width: 100%;
+    /* Ensure the section is tall enough to show the image */
+    min-height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0;
+    box-sizing: border-box;
+    overflow: visible;
+
+    /* APPLY THE IMAGE HERE */
+    background-image: url('main-bg-image.jpeg'); /* Use your specific image filename */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.carousel-title {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 60px;
+    color: var(--text-color);
+    font-size: 3.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    text-align: center;
+}
+
+.carousel-container {
+    position: relative;
+    z-index: 10;
+    width: 95%; /* Increased from 90% to give 5 items more room */
+    max-width: 1400px; /* Increased from 1100px to accommodate a wider row */
+    display: flex;
+    justify-content: center;
+}
+
+.product-group {
+    display: grid;
+    /* Change from 3 to 5 items across (MAGKATABI) */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 15px; /* Reduced gap slightly to fit more items comfortably */
+    width: 100%;
+    animation: none; 
+}
+
+/* TABLET: Change to 2 Columns */
+@media screen and (max-width: 1024px) {
+    .product-group {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px; /* Giving them a bit more breathing room on tablets */
+    }
+}
+
+/* PHONE: Change to 1 Column */
+@media screen and (max-width: 610px) {
+    .product-group {
+        grid-template-columns: repeat(1, 1fr);
+        width: 90%; /* Centers the single column better on narrow screens */
+        margin: 0 auto;
+    }
+    
+    .product {
+        /* Optional: adjust height for phone so they don't look like giant towers */
+        aspect-ratio: 1 / 1.2; 
+    }
+}
+
+.product {
+    width: 100%;
+    aspect-ratio: 9 / 16; 
+    background: rgb(255, 137, 133); 
+    border-radius: .2em;
+    overflow: hidden; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+
+    /* THE SCROLL ANIMATION */
+    animation: appear linear;
+    animation-timeline: view(); 
+    animation-range: entry 0% cover 40%; 
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.product img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    object-position: center; 
+}
+
+.product:hover {
+    transform: scale(1.1);
+    background: rgb(255, 100, 95);
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+/* --- FOOTER STYLES --- */
+footer{
+    background-color: var(--primary-color);
+}
+
+.main-footer-container{
+    width: 100%;
+    padding: 40px 20px; /* Reduced top padding for mobile */
+}
+
+.social-icons{
+    display: flex;
+    justify-content: center;
+}
+
+.social-icons a{
+    text-decoration: none;
+    padding: 10px;
+    background-color: var(--text-color);
+    margin: 10px;
+    border-radius: 50%;
+}
+
+.social-icons a i{
+    font-size: 2em;
+    color: var(--primary-color);
+    opacity: 0.9;
+}
+
+.main-footer-nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap; /* Allows links to jump to the next line instead of squishing */
+    gap: 10px; /* Consistent spacing between links */
+    padding: 0;
+}
+
+.main-footer-nav ul li a {
+    color: var(--text-color);
+    margin: 5px 10px;
+    text-decoration: none;
+    font-size: 1.1em; /* Slightly smaller for mobile readability */
+    white-space: nowrap; /* Prevents "Contact Us" from breaking into two lines */
+}
+
+.main-footer-bottom{
+    padding: 20px;
+    text-align: center;
+}
+
+
+
+/* --- MOBILE SPECIFIC FOOTER --- */
+@media screen and (max-width: 610px) {
+    .main-footer-nav ul {
+        /* This stacks them in a clean list on very small phones */
+        flex-direction: row; 
+        justify-content: space-evenly;
+    }
+    
+    .social-icons a i {
+        font-size: 1.5em; /* Slightly smaller icons to save space */
+    }
+    
+    .main-footer-bottom p {
+        font-size: 0.9rem;
+        padding: 0 10px;
+    }
+}
